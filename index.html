@@ -1,4 +1,163 @@
-<iframe src="https://numele-tau.github.io/southcom-cuba-map/" 
-        style="width:100%; height:100vh; border:none; margin:0; padding:0;" 
-        allowfullscreen>
-</iframe>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOUTHCOM C4ISR // COP — Cuba &amp; Straits of Florida</title>
+  <style>
+    :root {
+      --bg: #070d14;
+      --panel: #0c1622;
+      --panel-2: #101d2d;
+      --line: #1d354e;
+      --line-bright: #2c557d;
+      --text: #dceaf7;
+      --muted: #7e9bb6;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --alert: #ef4444;
+      --unverified: #a855f7;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-ui: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      overflow: hidden;
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: 48px 1fr;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--alert);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr 360px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .map-pane {
+      position: relative;
+      border-right: 1px solid var(--line);
+      background: #060c13;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .pane-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    .pane-bar strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+
+    .chip.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .svg-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+    }
+
+    svg.map {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    .grid-line { stroke: rgba(44, 85, 125, 0.25); stroke-width: 1; }
+    .land { fill: #122233; stroke: #2a4f73; stroke-width: 1.3; }
+    .land-hi { fill: #162a3f; stroke: #3c6e9c; stroke-width: 1.4; }
+    .water-label { fill: #5e84a8; font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.14em; }
+    .place-label { fill: #cfe2f5; font-size: 11px; font-family: var(--font-mono); }
+    .range-ring { fill: none; stroke: rgba(245, 158, 11, 0.45); stroke-dasharray: 5 4; stroke-width: 1.2; }
+    .no-fly { fill: rgba(239, 68, 68, 0.08); stroke: rgba(239, 68, 68, 0.65); stroke-dasharray: 6 4; stroke-width: 1.4; }
+
+    .marker { cursor: pointer; }
+    .marker:hover .halo
