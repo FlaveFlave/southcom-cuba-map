@@ -26,18 +26,17 @@
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
+      min-height: 100vh;
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-ui);
-      overflow: hidden;
     }
 
     .app {
       display: grid;
-      grid-template-rows: 48px 1fr;
-      height: 100vh;
-      width: 100vw;
+      grid-template-rows: 48px minmax(640px, 1fr);
+      min-height: 100vh;
+      width: 100%;
     }
 
     header {
@@ -66,7 +65,6 @@
       height: 9px;
       border-radius: 50%;
       background: var(--alert);
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
     }
 
     .meta {
@@ -76,15 +74,14 @@
       color: var(--muted);
       font-family: var(--font-mono);
       font-size: 12px;
-      overflow: hidden;
       white-space: nowrap;
+      overflow: hidden;
     }
 
     .workspace {
       display: grid;
       grid-template-columns: 1.45fr 0.85fr 360px;
-      height: 100%;
-      min-height: 0;
+      min-height: 640px;
     }
 
     .map-pane {
@@ -94,7 +91,6 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
-      min-height: 0;
     }
 
     .pane-bar {
@@ -110,16 +106,9 @@
       color: var(--muted);
     }
 
-    .pane-bar strong {
-      color: var(--text);
-      font-weight: 600;
-    }
+    .pane-bar strong { color: var(--text); font-weight: 600; }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .chip {
       border: 1px solid var(--line);
@@ -138,18 +127,9 @@
       background: rgba(56, 189, 248, 0.14);
     }
 
-    .svg-wrap {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-    }
+    .svg-wrap { position: relative; flex: 1; min-height: 520px; }
 
-    svg.map {
-      width: 100%;
-      height: 100%;
-      display: block;
-      user-select: none;
-    }
+    svg.map { width: 100%; height: 100%; display: block; user-select: none; }
 
     .grid-line { stroke: rgba(44, 85, 125, 0.25); stroke-width: 1; }
     .land { fill: #122233; stroke: #2a4f73; stroke-width: 1.3; }
@@ -160,4 +140,24 @@
     .no-fly { fill: rgba(239, 68, 68, 0.08); stroke: rgba(239, 68, 68, 0.65); stroke-dasharray: 6 4; stroke-width: 1.4; }
 
     .marker { cursor: pointer; }
-    .marker:hover .halo
+    .halo { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; }
+    .marker:hover .halo, .marker.selected .halo { opacity: 1; }
+    .marker.selected .halo { stroke: #ffffff; }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      overflow-y: auto;
+    }
+
+    .section { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+
+    .section-title {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
